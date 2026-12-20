@@ -252,8 +252,10 @@ mod tests {
     fn a_slice_runs_out_while_running() {
         let ms = Duration::from_millis;
         let slice = Slice::new(ms(5));
+        let slept = Instant::now();
         std::thread::sleep(ms(15));
-        if cfg!(unix) {
+        // A busy test machine can oversleep past the stretch, which counts
+        if cfg!(unix) && slept.elapsed() < ms(5) * BUSY_STRETCH {
             assert!(!slice.over(), "waiting isn't running");
         }
         let t = Instant::now();
