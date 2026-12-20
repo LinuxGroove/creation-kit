@@ -1,0 +1,15 @@
+[package]
+name = "ck-check"
+description = "Type checking creations with Luau's own checker, keeping only what it's sure of, in plain words"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+mlua = { workspace = true }
+strsim = "0.11"
+luau-analysis = "=0.739.0"
+luau-common = "=0.739.0"
+luau-config = "=0.739.0"
+luau-syntax = "=0.739.0"

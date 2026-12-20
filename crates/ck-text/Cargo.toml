@@ -1,0 +1,7 @@
+[package]
+name = "ck-text"
+description = "Words players see: the word filter and tidying, shared by games and their markets"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true

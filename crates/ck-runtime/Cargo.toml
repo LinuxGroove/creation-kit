@@ -1,0 +1,18 @@
+[package]
+name = "ck-runtime"
+description = "The Luau sandbox creations run in: limits, time slices, versioned API modules, require and print"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+mlua = { workspace = true }
+
+# how long a creation's code really ran, not counting time the machine gave to others
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+# a browser has no clock for the standard library to ask
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+web-time = "1"
